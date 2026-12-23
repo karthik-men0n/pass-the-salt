@@ -1,0 +1,5 @@
+# pnpm 9 wants a package list even for a single project
+packages:
+  - .
+allowBuilds:
+  protobufjs: false
