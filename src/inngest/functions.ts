@@ -5,11 +5,11 @@ import { family } from "../family";
 import { inngest } from "./client";
 import {
   auntHasSomething,
-  everyoneAnswered,
+  nephewNodded,
   neverMind,
   pleaseSaid,
-  relativeAnswered,
   relativeAsked,
+  relativeMumbled,
   saltAsked,
   saltRequested,
   shakerEmpty,
@@ -19,6 +19,8 @@ import {
 import { say } from "./say";
 
 const everyoneButDad = family.filter((relative) => relative.id !== "dad");
+// Inngest's free plan batches up to five events, so five of them have their mouths full
+const mouthsFull = ["mum", "greatgran", "toddler", "uncle", "aunt"];
 const otherPlates = ["The gravy", "The crisps", "The gammon", "The dog"];
 
 // Inngest announces it when "never mind" cancels the dinner
@@ -91,7 +93,7 @@ export const passTheSalt = inngest.createFunction(
       everyoneButDad.map(({ id }) => relativeAsked.create({ tableId, relative: id })),
     );
     await step.waitForEvent("nephew-nods", {
-      event: everyoneAnswered,
+      event: nephewNodded,
       match: "data.tableId",
       timeout: "10s",
     });
@@ -200,27 +202,33 @@ export const relativeReplies = inngest.createFunction(
   async ({ event, step }) => {
     const { tableId, relative } = event.data;
 
-    await step.run("answer-dad", () => say(tableId, relative, "Go ahead.", { murmur: true }));
+    const mouthFull = mouthsFull.includes(relative);
 
-    await step.sendEvent("tell-the-nephew", relativeAnswered.create({ tableId, relative }));
+    await step.run("answer-dad", () =>
+      say(tableId, relative, mouthFull ? "Mmf." : "Go ahead.", { murmur: true }),
+    );
+
+    if (mouthFull) {
+      await step.sendEvent("tell-the-nephew", relativeMumbled.create({ tableId, relative }));
+    }
   },
 );
 
-// 4. Quiet nephew · Batching: eleven answers, one nod
+// 4. Quiet nephew · Batching: five mouthfuls, one nod
 export const nephewNodsOnce = inngest.createFunction(
   {
     id: "nephew-nods-once",
-    triggers: [relativeAnswered],
-    batchEvents: { maxSize: everyoneButDad.length, timeout: "3s", key: "event.data.tableId" },
+    triggers: [relativeMumbled],
+    batchEvents: { maxSize: mouthsFull.length, timeout: "3s", key: "event.data.tableId" },
   },
   async ({ events, step }) => {
     const { tableId } = events[0].data;
 
     await step.run("nod", () =>
-      say(tableId, "nephew", `*one nod, on behalf of ${events.length} people*`),
+      say(tableId, "nephew", `*one nod, on behalf of ${events.length} full mouths*`),
     );
 
-    await step.sendEvent("all-clear", everyoneAnswered.create({ tableId, answers: events.length }));
+    await step.sendEvent("all-clear", nephewNodded.create({ tableId, answers: events.length }));
   },
 );
 

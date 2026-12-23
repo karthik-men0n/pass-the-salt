@@ -10,7 +10,7 @@ Each one is a real [Inngest](https://www.inngest.com) feature doing its real job
 | 1 | Mum | Debounce | Waits until you stop asking, then hears it once |
 | 2 | Grandpa | Fail fast | Refuses ketchup with a `NonRetriableError` |
 | 3 | Dad | Fan-out | Sends eleven relatives one question each |
-| 4 | Quiet nephew | Batching | Turns eleven answers into one nod |
+| 4 | Quiet nephew | Batching | Answers for five full mouths with one nod |
 | 5 | Great-gran | Priority | Plain sprouts jump the queue, salty ham doesn't |
 | 6 | The twins | Concurrency key | One person at a time, per table |
 | 7 | Cousin | Invoke | A kitchen errand with its own ten retries |

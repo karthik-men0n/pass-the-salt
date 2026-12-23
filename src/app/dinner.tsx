@@ -111,13 +111,13 @@ function Table({ tableId, onAgain }: { tableId: string; onAgain: () => void }) {
   const saltAt =
     ending?.ending === "seasoned" ? "you" : ending || seat < 6 ? "kitchen" : family[seat].id;
 
-  // Quiet replies: "Go ahead" while Dad is asking, then the twins calling out turns
+  // Quiet replies: "Go ahead." or "Mmf." while Dad is asking, then the twins calling out turns
   const answering = seat < 4;
   const queueing = seat >= 4 && seat < 6;
   const murmurOf = (who: string) => {
     if (ending || !(answering || queueing)) return undefined;
     return lines.findLast(
-      (line) => line.murmur && line.who === who && (line.text === "Go ahead.") === answering,
+      (line) => line.murmur && line.who === who && !line.text.endsWith("turn") === answering,
     )?.text;
   };
 

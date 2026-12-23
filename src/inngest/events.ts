@@ -19,10 +19,10 @@ export const saltRequested = eventType("salt/requested", { schema: staticSchema<
 export const relativeAsked = eventType("salt/relative.asked", {
   schema: staticSchema<AtTable & { relative: string }>(),
 });
-export const relativeAnswered = eventType("salt/relative.answered", {
+export const relativeMumbled = eventType("salt/relative.mumbled", {
   schema: staticSchema<AtTable & { relative: string }>(),
 });
-export const everyoneAnswered = eventType("salt/everyone.answered", {
+export const nephewNodded = eventType("salt/nephew.nodded", {
   schema: staticSchema<AtTable & { answers: number }>(),
 });
 export const shakerWanted = eventType("salt/shaker.wanted", {

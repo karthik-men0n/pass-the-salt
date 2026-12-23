@@ -68,12 +68,12 @@ async function politeDinner() {
   await pause(1500);
 
   const { by } = table;
-  const murmurs = table.lines.filter((line) => line.text === "Go ahead.");
+  const murmurs = table.lines.filter((line) => line.murmur && !line.text.endsWith("turn"));
   const nap = gaps(by("uncle"))[0];
   const aunt = by("aunt");
   expect("Debounce", by("mum").length === 1 && by("mum")[0].text.includes("All 4"), `4 asks, Mum spoke ${by("mum").length}×`);
   expect("Fan-out", new Set(murmurs.map((line) => line.who)).size === 11, `${murmurs.length} separate answers`);
-  expect("Batching", by("nephew").length === 1 && by("nephew")[0].text.includes("11"), `${by("nephew").length} nod: ${by("nephew")[0]?.text}`);
+  expect("Batching", by("nephew").length === 1 && by("nephew")[0].text.includes("5"), `${by("nephew").length} nod: ${by("nephew")[0]?.text}`);
   expect("Invoke", by("cousin").length === 3 && by("grandpa").length === 1, `Cousin made ${by("cousin").length} trips, Grandpa was asked ${by("grandpa").length}×`);
   expect("Durable steps", by("toddler").length === 2 && by("dad").length === 1, `Toddler tried ${by("toddler").length}×, Dad only asked ${by("dad").length}×`);
   expect("Sleep", nap >= 3500 && nap < 9000, `Uncle slept ${(nap / 1000).toFixed(1)}s`);
